@@ -1,0 +1,6 @@
+id=s20fe-tune
+name=S20 FE Tune
+version=v2.1
+versionCode=4
+author=xicko
+description=Battery-leaning CPU/GPU caps and low-overhead kernel tweaks

@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+
+# Editor backups
+*~
+*.swp
+
+# IDEs
+.idea/
+.vscode/
+
+# Build artifacts & packages
+*.zip
+
+# Logs
+*.log
