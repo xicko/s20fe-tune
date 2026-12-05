@@ -1,7 +1,7 @@
 #!/bin/sh
 # builds one magisk zip per module folder
 
-for dir in tune; do
+for dir in tune dock; do
     VERSION=; VERSION_CODE=; ID=
     while IFS='=' read -r key value || [ -n "$key" ]; do
         case "$key" in
