@@ -1,6 +1,6 @@
 id=s20fe-dock
 name=S20 FE Dock
-version=v1.1
-versionCode=2
+version=v1.2
+versionCode=3
 author=xicko
-description=24/7 charger mode, holds the battery at 60%
+description=Holds the battery at 60% on the charger, 24/7 or just overnight
