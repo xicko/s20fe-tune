@@ -58,8 +58,9 @@ sleep 30
 
 : > "$LOG"
 log() { echo "$(date '+%m-%d %H:%M:%S') $*" >> "$LOG"; }
-# only write when the value differs, and log it so system overrides show up
-put() { [ -w "$1" ] || { log "FAIL $1 not writable"; return; }; cur=$(cat "$1" 2>/dev/null); [ "$cur" = "$2" ] && return; echo "$2" > "$1" 2>/dev/null && log "set  $1 = $2 (was $cur)" || log "FAIL $1 = $2"; }
+# only write when the value differs, and log it so system overrides show up. tabs read back as
+# spaces, since printk reports its four values tab-separated
+put() { [ -w "$1" ] || { log "FAIL $1 not writable"; return; }; cur=$(tr '\t' ' ' < "$1" 2>/dev/null); [ "$cur" = "$2" ] && return; echo "$2" > "$1" 2>/dev/null && log "set  $1 = $2 (was $cur)" || log "FAIL $1 = $2"; }
 # caps only pull a limit down, a lower thermal or ssrm limit is left alone
 cap() { cur=$(cat "$1" 2>/dev/null); [ -n "$cur" ] && [ "$cur" -gt "$2" ] && put "$1" "$2"; }
 # back to stock, but only if the limit is still ours
